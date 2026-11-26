@@ -1,0 +1,115 @@
+@use 'styles/mixins' as *;
+
+:host {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+  z-index: var(--z-fab);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.25rem);
+  transition:
+    opacity var(--dur-m) var(--ease-out),
+    transform var(--dur-m) var(--ease-out),
+    visibility 0s linear var(--dur-m);
+
+  @include up($bp-md) {
+    right: 2rem;
+    bottom: 2rem;
+  }
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity var(--dur-m) var(--ease-out),
+      transform var(--dur-m) var(--ease-out),
+      visibility 0s;
+  }
+
+  @include reduced-motion {
+    transition: none !important;
+    transform: none;
+  }
+}
+
+.fab {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--c-porcelain);
+
+  &:focus-visible {
+    outline: none;
+
+    .fab__circle {
+      @include focus-ring;
+    }
+  }
+}
+
+.fab__label {
+  @include label;
+  display: none;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-night);
+  color: var(--c-porcelain);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(0.75rem);
+  transition:
+    opacity var(--dur-m) var(--ease-out),
+    transform var(--dur-m) var(--ease-out);
+  pointer-events: none;
+
+  @include hover {
+    display: block;
+  }
+}
+
+.fab:hover .fab__label,
+.fab:focus-visible .fab__label {
+  opacity: 1;
+  transform: none;
+}
+
+.fab__circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--c-whatsapp);
+  box-shadow: var(--shadow-soft);
+  font-size: 1.6rem;
+
+  @include up($bp-md) {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+}
+
+.fab__arc {
+  position: absolute;
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  transform: rotate(-90deg);
+
+  circle {
+    fill: none;
+    stroke: var(--c-gold);
+    stroke-width: 1;
+    stroke-dasharray: 4 100;
+    transition: stroke-dasharray var(--dur-m) var(--ease-in-out);
+  }
+}
+
+.fab:hover .fab__arc circle,
+.fab:focus-visible .fab__arc circle {
+  stroke-dasharray: 100 100;
+}

@@ -1,0 +1,55 @@
+<section id="inicio" class="hero" data-theme="dark" appBgShift aria-labelledby="hero-title">
+  <div class="hero__media media" data-hero="media">
+    <img
+      ngSrc="olhar"
+      fill
+      priority
+      sizes="100vw"
+      alt="Retrato de uma mulher com o olhar sereno e descansado, em luz suave"
+    />
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <svg class="hero__lid" data-hero="lid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="eyelid-line" pathLength="1" d="M19 50 C 34.5 8, 65.5 8, 81 50" />
+  </svg>
+
+  <div class="hero__content container">
+    <p class="hero__eyebrow eyebrow" data-hero="in" style="--i: 0">{{ site.tagline }}</p>
+
+    <p class="hero__slogan t-display">
+      <span class="sr-only">{{ site.slogan }}</span>
+      <span aria-hidden="true">
+        @for (word of slogan; track $index) {
+          <span class="hero__word" [class.serif-italic]="word.italic">
+            @for (ch of word.chars; track ch.i) {
+              <span class="hero__char" data-hero="char" [style.--i]="ch.i">{{ ch.c }}</span>
+            }
+          </span>
+          {{ ' ' }}
+        }
+      </span>
+    </p>
+
+    <div class="hero__bottom">
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title" data-hero="in" style="--i: 1">
+          {{ hero.h1 }} <span class="hero__title-sep">—</span> <span class="hero__title-clinic">{{ site.name }}</span>
+        </h1>
+        <p class="hero__subtitle" data-hero="in" style="--i: 2">{{ hero.subtitle }}</p>
+      </div>
+
+      <div class="hero__actions" data-hero="in" style="--i: 3">
+        <app-whatsapp-button location="hero" size="large" />
+        <a class="link-line hero__secondary" href="#blefaroplastia" (click)="go($event, 'blefaroplastia')">
+          {{ hero.secondaryCta }}
+          <app-icon name="arrow-down" />
+        </a>
+      </div>
+    </div>
+
+    <p class="hero__ids" data-hero="in" style="--i: 4">
+      {{ doctor.name }} · {{ doctor.crm }} · @if (doctor.specialty) { {{ doctor.specialty }} }{{ doctor.rqe }}
+    </p>
+  </div>
+</section>

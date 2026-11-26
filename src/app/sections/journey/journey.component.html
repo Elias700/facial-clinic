@@ -1,0 +1,54 @@
+<section
+  id="jornada"
+  class="journey"
+  appBgShift
+  aria-labelledby="journey-title"
+  appPinSection
+  [pinSteps]="content.steps.length"
+  (stepChange)="active.set($event)"
+  [attr.data-active]="active() >= 0 ? active() : null"
+>
+  <!-- TODO: revisão médica -->
+  <div class="journey__stage">
+    <div class="container journey__grid">
+      <div class="journey__aside">
+        <p class="eyebrow" appReveal>{{ content.label }}</p>
+        <h2 id="journey-title" class="t-h2" appSplitText>{{ content.title }}</h2>
+        <p class="journey__big" aria-hidden="true">
+          @if (active() >= 0) {
+            <span class="journey__big-num" [attr.data-step]="active()">{{ activeNumber() }}</span>
+          }
+          <span class="journey__big-total">/ {{ pad(content.steps.length - 1) }}</span>
+        </p>
+      </div>
+
+      <div class="journey__list-wrap">
+        <span class="journey__line" aria-hidden="true"><span class="journey__line-fill"></span></span>
+        <ol class="journey__list" role="list">
+          @for (step of content.steps; track step.title; let i = $index) {
+            <li class="step" [class.is-active]="active() === i" [class.is-past]="active() > i" appReveal>
+              <span class="step__num" aria-hidden="true">{{ pad(i) }}</span>
+              <div class="step__body">
+                <h3 class="step__title"><span class="sr-only">Etapa {{ i + 1 }}: </span>{{ step.title }}</h3>
+                <p class="step__text">{{ step.text }}</p>
+                @if (i === 3 && details.length) {
+                  <dl class="step__details">
+                    @for (d of details; track d.label) {
+                      <div>
+                        <dt>{{ d.label }}</dt>
+                        <dd>{{ d.value }}</dd>
+                      </div>
+                    }
+                  </dl>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+        <div class="journey__cta" appReveal>
+          <app-whatsapp-button location="jornada" label="Começar pelo WhatsApp" variant="ghost" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

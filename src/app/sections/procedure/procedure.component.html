@@ -1,0 +1,36 @@
+<section id="blefaroplastia" class="section procedure" appBgShift aria-labelledby="procedure-title">
+  <!-- TODO: revisão médica de todos os textos desta seção -->
+  <div class="container procedure__intro">
+    <div class="procedure__head">
+      <p class="eyebrow" appReveal>{{ content.label }}</p>
+      <h2 id="procedure-title" class="t-h2" appSplitText>{{ content.title }}</h2>
+      <svg class="procedure__lid" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" appDrawSvg>
+        <path class="eyelid-line" pathLength="1" d="M0 38 C 90 -6, 210 -6, 300 38" />
+      </svg>
+      <p class="t-lead" appReveal [revealDelay]="0.25">{{ content.intro }}</p>
+    </div>
+
+    <figure class="procedure__media media" appImageMask>
+      <div class="parallax-media" appParallax [parallaxAmount]="6">
+        <img
+          ngSrc="perfil"
+          fill
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          alt="Profissional de luvas avaliando a pálpebra superior de uma mulher, de perfil"
+        />
+      </div>
+    </figure>
+  </div>
+
+  <div class="container procedure__types" appReveal>
+    <app-procedure-tabs [types]="content.types" />
+  </div>
+
+  <div class="container">
+    <aside class="procedure__serious" appReveal>
+      <h3 class="t-h4">{{ content.seriousness.title }}</h3>
+      <p>{{ content.seriousness.text }}</p>
+      <app-whatsapp-button location="procedimento" label="Agendar avaliação" variant="ghost" />
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,336 @@
+@use 'styles/mixins' as *;
+
+$nav-bp: 1100px;
+
+:host {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  color: var(--on-surface);
+  transition: color var(--dur-s) var(--ease-out);
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transition: opacity var(--dur-m) var(--ease-out);
+  }
+
+  &.is-scrolled::before {
+    opacity: 1;
+  }
+
+  &.is-menu-open::before {
+    opacity: 0;
+  }
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  padding-top: env(safe-area-inset-top);
+  box-sizing: content-box;
+  max-width: calc(var(--container) + 10rem);
+  margin-inline: auto;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+// ── Marca ──
+.brand {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: var(--tap);
+  text-decoration: none;
+  color: inherit;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.brand__mark {
+  width: 1.75rem;
+  height: 2.4rem;
+  background-color: var(--accent);
+  -webkit-mask: url('/img/mark-gold.png') center / contain no-repeat;
+  mask: url('/img/mark-gold.png') center / contain no-repeat;
+  transition: background-color var(--dur-s) var(--ease-out);
+}
+
+.brand__word {
+  display: grid;
+  line-height: 1;
+}
+
+.brand__name {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.brand__city {
+  font-size: 0.625rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+  color: var(--accent);
+}
+
+// ── Navegação desktop ──
+.nav {
+  display: none;
+
+  @include up($nav-bp) {
+    display: block;
+  }
+
+  ul {
+    display: flex;
+    gap: clamp(1rem, 1.6vw, 2rem);
+  }
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Hover de navegação do clone (texto sobe e a cópia entra por baixo), em CSS.
+.text-roll__mask {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.3;
+  vertical-align: top;
+}
+
+.text-roll__inner {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    white-space: nowrap;
+  }
+}
+
+@include hover {
+  .text-roll__inner {
+    transition: transform var(--dur-m) cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .text-roll:hover .text-roll__inner {
+    transform: translateY(-100%);
+  }
+}
+
+@include reduced-motion {
+  .text-roll__inner {
+    transition: none !important;
+  }
+}
+
+// ── Ações ──
+.actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.actions__cta {
+  display: none;
+
+  @include up($bp-md) {
+    display: inline-flex;
+  }
+}
+
+.burger {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  color: inherit;
+
+  @include up($nav-bp) {
+    display: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.burger__lines {
+  position: relative;
+  width: 1.6rem;
+  height: 0.6rem;
+
+  span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transition:
+      transform var(--dur-m) var(--ease-in-out),
+      top var(--dur-m) var(--ease-in-out);
+  }
+
+  span:first-child {
+    top: 0;
+  }
+  span:last-child {
+    top: 100%;
+  }
+}
+
+:host(.is-menu-open) .burger__lines {
+  span:first-child {
+    top: 50%;
+    transform: rotate(-45deg);
+  }
+  span:last-child {
+    top: 50%;
+    transform: rotate(45deg);
+  }
+}
+
+// ── Menu mobile (tela cheia) ──
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: var(--c-night);
+  color: var(--c-porcelain);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-m) var(--ease-out),
+    visibility 0s linear var(--dur-m);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--dur-m) var(--ease-out),
+      visibility 0s;
+  }
+
+  @include up($nav-bp) {
+    display: none;
+  }
+}
+
+.menu__inner {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-l);
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + var(--space-l)) var(--gutter)
+    calc(var(--space-l) + env(safe-area-inset-bottom));
+}
+
+.menu__lid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--header-h) + env(safe-area-inset-top));
+  width: 100%;
+  height: 3rem;
+  color: var(--c-gold);
+  opacity: 0.5;
+}
+
+.menu__list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.menu__list li,
+.menu__foot {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity var(--dur-m) var(--ease-out),
+    transform var(--dur-m) var(--ease-out);
+}
+
+.menu.is-open {
+  .menu__list li,
+  .menu__foot {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.15s + var(--i, 0) * 0.06s);
+  }
+}
+
+.menu__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 300;
+  line-height: 1.1;
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.menu__foot {
+  display: grid;
+  gap: var(--space-m);
+  justify-items: start;
+}
+
+.menu__slogan {
+  font-size: var(--fs-h4);
+  color: var(--c-gold);
+}
+
+@include reduced-motion {
+  .menu,
+  .menu__list li,
+  .menu__foot,
+  .burger__lines span {
+    transition: none !important;
+  }
+}

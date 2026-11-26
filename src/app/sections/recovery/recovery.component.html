@@ -1,0 +1,33 @@
+<section id="recuperacao" class="recovery" data-theme="sand" appBgShift aria-labelledby="recovery-title">
+  <!-- TODO: revisão médica de todos os textos desta seção -->
+  <div class="recovery__area" appHorizontalScroll>
+    <div class="recovery__sticky" data-hs-sticky>
+      <div class="recovery__track" data-hs-track>
+        <header class="recovery__intro">
+          <p class="eyebrow" appReveal>{{ content.label }}</p>
+          <h2 id="recovery-title" class="t-h2" appSplitText>{{ content.title }}</h2>
+          <p class="t-lead t-soft" appReveal>{{ content.intro }}</p>
+          <p class="recovery__variance" appReveal><em>{{ content.variance }}</em></p>
+        </header>
+
+        <ol class="recovery__phases" role="list">
+          @for (phase of content.phases; track phase.title; let i = $index) {
+            <li class="phase" appReveal>
+              <span class="phase__rail" aria-hidden="true"><span class="phase__dot"></span></span>
+              <app-icon class="phase__icon" [name]="icon(phase.icon)" />
+              <p class="phase__step" aria-hidden="true">{{ '0' + (i + 1) }}</p>
+              <h3 class="phase__title">{{ phase.title }}</h3>
+              <p class="phase__text">{{ phase.text }}</p>
+            </li>
+          }
+        </ol>
+
+        <aside class="recovery__risks" data-theme="dark" appReveal aria-labelledby="risks-title">
+          <h3 id="risks-title" class="t-h4">{{ content.risks.title }}</h3>
+          <p>{{ content.risks.text }}</p>
+          <app-whatsapp-button location="recuperacao" label="Tirar dúvidas na avaliação" />
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

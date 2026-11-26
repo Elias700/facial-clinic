@@ -1,59 +1,37 @@
-# FacialClinic
+# Facial Clinic Salvador — landing page
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.16.
+Landing page de blefaroplastia da Facial Clinic Salvador (Drª. Thássia Feitosa — CRM-BA 35888 — RQE 29949).
+Angular 21 com componentes standalone, signals, SSR/prerender estático, GSAP + ScrollTrigger + SplitText + Lenis.
 
-## Development server
+**Antes de qualquer alteração, leia o [AGENTS.md](AGENTS.md)**, em especial a seção 6 (ética médica / CFM).
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Comandos
 
 ```bash
-ng generate component component-name
+npm start            # desenvolvimento em http://localhost:4200
+npm run build        # build de produção + prerender → dist/facial-clinic/browser (HTML estático)
+npm run serve:dist   # serve o build localmente
+npm run images       # regenera as imagens otimizadas a partir dos originais em public/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+O build gera **HTML estático** (`outputMode: "static"`). Pode ser hospedado em qualquer host estático (Netlify, Vercel, Cloudflare Pages, S3 etc.), com compressão gzip/brotli ligada.
 
-```bash
-ng generate --help
-```
+## Onde editar
 
-## Building
+| O quê | Onde |
+|---|---|
+| **Número do WhatsApp** | `src/app/core/data/site-content.ts` → `WHATSAPP.number` (só dígitos, com DDI e DDD) |
+| Endereço, horário, Instagram, especialidade, formação, domínio | `src/app/core/data/site-content.ts` (campos `null` / `TODO`) |
+| Textos educativos e FAQ | `src/app/core/data/site-content.ts` (marcados `TODO: revisão médica`) |
+| Casos de antes e depois | `src/app/core/data/cases.ts` (desligado até cumprir o AGENTS.md §6) |
+| Cores, tipografia, espaçamentos, easings | `src/styles/_tokens.scss` |
+| Animações (diretivas) | `src/app/core/animations/` · análise do clone em `docs/clone-analysis.md` |
+| Domínio no sitemap/robots | `public/sitemap.xml`, `public/robots.txt` |
 
-To build the project run:
+## Imagens
 
-```bash
-ng build
-```
+1. Coloque o original em `public/` (os `.png`/`.jpg`/`.mp4` da raiz de `public/` **não** vão para o build).
+2. Registre-o em `scripts/optimize-images.mjs` (`PHOTOS`), com recorte se precisar.
+3. Rode `npm run images`: o script gera WebP responsivos em `public/img/` e o manifesto usado pelo `NgOptimizedImage`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`src/clone/` é **só referência** e fica fora do build (`tsconfig.app.json` → `exclude`).

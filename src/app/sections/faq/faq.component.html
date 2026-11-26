@@ -1,0 +1,45 @@
+<section id="duvidas" class="section faq" [class.is-interactive]="interactive()" appBgShift aria-labelledby="faq-title">
+  <!-- TODO: revisão médica de todas as respostas -->
+  <div class="container faq__grid">
+    <header class="faq__head">
+      <p class="eyebrow" appReveal>Dúvidas frequentes</p>
+      <h2 id="faq-title" class="t-h2" appSplitText>Perguntas sobre a blefaroplastia</h2>
+      <p class="t-soft" appReveal>Respostas gerais e educativas. Cada caso é avaliado individualmente na consulta.</p>
+      <div appReveal>
+        <app-whatsapp-button location="faq" label="Perguntar pelo WhatsApp" variant="ghost" />
+      </div>
+    </header>
+
+    <div class="faq__list" appReveal revealChildren=".faq__item">
+      @for (item of faq; track item.q; let i = $index) {
+        <div class="faq__item" data-anim="reveal" [class.is-open]="open() === i">
+          <h3 class="faq__q">
+            <button
+              type="button"
+              class="faq__btn"
+              [id]="'faq-q-' + i"
+              [attr.aria-expanded]="open() === i"
+              [attr.aria-controls]="'faq-a-' + i"
+              (click)="toggle(i)"
+            >
+              <span>{{ item.q }}</span>
+              <app-icon name="plus" class="faq__icon" />
+            </button>
+          </h3>
+          <div
+            class="faq__panel"
+            role="region"
+            [id]="'faq-a-' + i"
+            [attr.aria-labelledby]="'faq-q-' + i"
+            [attr.inert]="interactive() && open() !== i ? '' : null"
+            (transitionend)="onTransitionEnd()"
+          >
+            <div class="faq__inner">
+              <p>{{ item.a }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

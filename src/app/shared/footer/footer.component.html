@@ -1,0 +1,58 @@
+<footer class="footer">
+  <div class="container footer__grid" appReveal revealChildren="[data-anim]">
+    <div class="footer__brand" data-anim="reveal">
+      <img class="footer__logo" src="/img/logo-gold.png" alt="Facial Clinic Salvador" width="150" height="150" loading="lazy" />
+      <p class="footer__slogan"><em>{{ site.slogan }}</em></p>
+      <app-whatsapp-button location="footer" />
+    </div>
+
+    <nav class="footer__col" aria-label="Rodapé" data-anim="reveal">
+      <h2 class="footer__title">Navegação</h2>
+      <ul role="list">
+        @for (item of nav; track item.id) {
+          <li><a [href]="'/#' + item.id" (click)="go($event, item.id)">{{ item.label }}</a></li>
+        }
+        <li><a routerLink="/privacidade">Política de privacidade</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col" data-anim="reveal">
+      <h2 class="footer__title">Contato</h2>
+      <address>
+        <p class="footer__line">
+          <app-icon name="pin" />
+          @if (clinic.address; as a) {
+            <span>{{ a.street }}, {{ a.number }}@if (a.complement) {, {{ a.complement }}} — {{ a.district }}<br />{{ a.city }} – {{ a.state }}, {{ a.postalCode }}</span>
+          } @else {
+            <span>{{ clinic.city }} – {{ clinic.state }}</span>
+          }
+        </p>
+        @for (h of clinic.openingHours; track h.days) {
+          <p class="footer__line"><app-icon name="clock" /><span>{{ h.days }}: {{ h.hours }}</span></p>
+        }
+        @if (clinic.instagram; as ig) {
+          <p class="footer__line">
+            <app-icon name="instagram" />
+            <a [href]="ig.url" target="_blank" rel="noopener">{{ ig.handle }}<span class="sr-only"> (abre em nova aba)</span></a>
+          </p>
+        }
+      </address>
+    </div>
+  </div>
+
+  <div class="container footer__legal">
+    <hr class="rule" />
+    <div class="footer__ids">
+      <p>{{ identification }}</p>
+      <p>
+        {{ clinic.name }} — Responsável Técnica: {{ doctor.name }}, {{ doctor.crm }}, {{ doctor.rqe }}@if (clinic.crmRegistration) {
+          — Registro no CRM-BA: {{ clinic.crmRegistration }}
+        }
+      </p>
+    </div>
+    <div class="footer__bottom">
+      <p>© {{ year }} {{ clinic.name }}. Todos os direitos reservados.</p>
+      <p>As informações deste site têm caráter educativo e não substituem a consulta médica.</p>
+    </div>
+  </div>
+</footer>

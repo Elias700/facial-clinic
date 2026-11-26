@@ -1,0 +1,40 @@
+<figure class="ba">
+  <div
+    class="ba__frame"
+    [style.aspect-ratio]="ratio()"
+    tabindex="0"
+    role="button"
+    [attr.aria-pressed]="revealed()"
+    [attr.aria-label]="'Antes e depois: ' + item().indication + '. Pressione Enter para alternar.'"
+    (pointerenter)="$event.pointerType === 'mouse' && setHover(true)"
+    (pointerleave)="setHover(false)"
+    (focus)="setHover(true)"
+    (blur)="setHover(false)"
+    (keydown)="onKey($event)"
+  >
+    <img class="ba__img" [src]="before()" [alt]="item().altBefore" [width]="item().width" [height]="item().height" loading="lazy" decoding="async" />
+    <img
+      class="ba__img ba__img--after"
+      [src]="after()"
+      [alt]="item().altAfter"
+      [width]="item().width"
+      [height]="item().height"
+      loading="lazy"
+      decoding="async"
+      [style.clip-path]="clip()"
+    />
+    <span class="ba__tag" aria-hidden="true">{{ revealed() ? 'Depois' : 'Antes' }}</span>
+    <span class="ba__credit">{{ credit }}</span>
+  </div>
+
+  <button type="button" class="link-line ba__toggle" [attr.aria-pressed]="toggled()" (click)="toggle()">
+    {{ toggled() ? 'Ver antes' : 'Ver depois' }}
+  </button>
+  <p class="sr-only" aria-live="polite">{{ status() }}</p>
+
+  <figcaption class="ba__caption">
+    <p><strong>Indicação:</strong> {{ item().indication }}</p>
+    <p><strong>Evolução:</strong> {{ item().timeAfterSurgery }}</p>
+    <p class="t-soft">{{ item().caption }}</p>
+  </figcaption>
+</figure>

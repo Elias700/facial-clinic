@@ -1,0 +1,53 @@
+@if (cases.length) {
+  <section id="casos" class="section cases" appBgShift aria-labelledby="cases-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow" appReveal>Casos com finalidade educativa</p>
+        <h2 id="cases-title" class="t-h2" appSplitText>Evolução de casos reais</h2>
+        <p class="t-soft" appReveal>{{ config.disclaimer }}</p>
+      </header>
+      <div class="cases__grid">
+        @for (c of cases; track c.slug) {
+          <app-before-after-reveal [item]="c" appReveal />
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <section id="expectativas" class="section expectations" appBgShift aria-labelledby="expectations-title">
+    <!-- TODO: revisão médica -->
+    <div class="container">
+      <header class="section-head section-head--center">
+        <p class="eyebrow" appReveal>{{ expectations.label }}</p>
+        <h2 id="expectations-title" class="t-h2" appSplitText>{{ expectations.title }}</h2>
+        <p class="t-lead t-soft" appReveal>{{ expectations.intro }}</p>
+      </header>
+
+      <div class="expectations__grid">
+        <div class="expectations__col" appReveal>
+          <h3 class="t-h4">{{ expectations.can.title }}</h3>
+          <ul role="list">
+            @for (item of expectations.can.items; track item) {
+              <li><span class="mark mark--yes" aria-hidden="true"></span>{{ item }}</li>
+            }
+          </ul>
+        </div>
+
+        <svg class="expectations__divider" viewBox="0 0 40 300" preserveAspectRatio="none" aria-hidden="true" appDrawSvg>
+          <path class="eyelid-line" pathLength="1" d="M20 0 C -4 90, -4 210, 20 300" />
+        </svg>
+
+        <div class="expectations__col" appReveal [revealDelay]="0.25">
+          <h3 class="t-h4">{{ expectations.cannot.title }}</h3>
+          <ul role="list">
+            @for (item of expectations.cannot.items; track item) {
+              <li><span class="mark" aria-hidden="true"></span>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <p class="expectations__note" appReveal>{{ expectations.note }}</p>
+    </div>
+  </section>
+}

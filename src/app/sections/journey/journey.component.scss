@@ -1,0 +1,176 @@
+@use 'styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.journey {
+  position: relative;
+  background: var(--c-porcelain);
+  color: var(--on-surface);
+  padding-block: var(--section-pad);
+}
+
+.journey__grid {
+  display: grid;
+  gap: var(--space-l);
+
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-xl);
+  }
+}
+
+.journey__aside {
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+}
+
+.journey__big {
+  display: none;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 0.9;
+  color: var(--c-gold-text);
+}
+
+.journey__big-num {
+  font-size: var(--fs-number);
+  display: inline-block;
+  animation: fade-up var(--dur-m) var(--ease-out) both;
+}
+
+.journey__big-total {
+  font-size: var(--fs-h3);
+  color: var(--on-surface-soft);
+  margin-left: 0.5rem;
+}
+
+.journey__list-wrap {
+  position: relative;
+  padding-left: 2rem;
+}
+
+// Linha vertical que conecta as etapas
+.journey__line {
+  position: absolute;
+  left: 0;
+  top: 0.75rem;
+  bottom: 5rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.journey__line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--c-gold);
+  transform-origin: top;
+  transform: scaleY(var(--progress, 1));
+}
+
+.journey__list {
+  display: grid;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: var(--space-s);
+  padding-block: var(--space-m);
+  border-bottom: 1px solid var(--line);
+  transition: opacity var(--dur-m) var(--ease-out);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: calc(-2rem - 4px);
+    top: calc(var(--space-m) + 0.55rem);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c-porcelain);
+    border: 1px solid var(--c-gold);
+    transition: background-color var(--dur-m) var(--ease-out);
+  }
+
+  &.is-active::before,
+  &.is-past::before {
+    background: var(--c-gold);
+  }
+}
+
+.step__num {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-style: italic;
+  line-height: 1;
+  color: var(--c-gold-text);
+}
+
+.step__body {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.step__title {
+  font-size: var(--fs-h4);
+}
+
+.step__text {
+  color: var(--on-surface-soft);
+  max-width: 48ch;
+}
+
+.step__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-l);
+  margin-top: var(--space-2xs);
+
+  dt {
+    @include label;
+    color: var(--c-gold-text);
+  }
+}
+
+.journey__cta {
+  margin-top: var(--space-l);
+}
+
+// Desktop com movimento e altura suficiente: área alta + palco sticky.
+// (Em telas baixas, ex. notebooks 1366×768, fica a lista normal.)
+@media (min-width: $bp-md) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .journey {
+    height: 360svh;
+    padding-block: 0;
+  }
+
+  .journey__stage {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--header-h) + var(--space-m)) var(--space-l);
+  }
+
+  .journey__big {
+    display: block;
+  }
+
+  .step {
+    padding-block: var(--space-s);
+  }
+
+  // Com JS ativo, só a etapa atual fica em destaque.
+  .journey[data-active] .step:not(.is-active) {
+    opacity: 0.38;
+  }
+
+  .journey:not([data-active]) .journey__line-fill {
+    transform: scaleY(1);
+  }
+}

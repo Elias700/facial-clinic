@@ -1,13 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>FacialClinic</title>
+  <title>Blefaroplastia em Salvador | Facial Clinic Salvador</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110f">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Liga os estados iniciais das animações só quando o JS roda e o usuário
+    // não pediu movimento reduzido. Sem JS, o conteúdo fica 100% visível.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('js-anim');
+      try {
+        if (!sessionStorage.getItem('fc-intro')) {
+          d.classList.add('show-loader');
+          sessionStorage.setItem('fc-intro', '1');
+        }
+      } catch (e) {}
+      // Segurança: se o app não iniciar, mostra todo o conteúdo.
+      setTimeout(function () {
+        if (!d.classList.contains('anim-booted')) d.classList.remove('js-anim');
+      }, 6000);
+    })();
+  </script>
 </head>
 <body>
+  <div class="loader" aria-hidden="true">
+    <div class="loader__frame">
+      <div class="loader__eye">
+        <img class="loader__logo" src="img/logo-gold.png" alt="" width="150" height="150" fetchpriority="high">
+      </div>
+      <svg class="loader__lid" viewBox="0 0 200 100" preserveAspectRatio="none">
+        <path class="eyelid-line" pathLength="1" d="M38 50 C 69 8, 131 8, 162 50"/>
+      </svg>
+    </div>
+  </div>
   <app-root></app-root>
 </body>
 </html>

@@ -1,0 +1,82 @@
+<section id="clinica" class="section clinic" data-theme="sand" appBgShift aria-labelledby="clinic-title">
+  <div class="container clinic__grid">
+    <header class="clinic__head">
+      <p class="eyebrow" appReveal>{{ content.label }}</p>
+      <h2 id="clinic-title" class="t-h2" appSplitText>{{ content.title }}</h2>
+      <p class="t-lead t-soft" appReveal>{{ content.text }}</p>
+
+      <dl class="clinic__info" appReveal>
+        <div>
+          <dt><app-icon name="pin" /> Endereço</dt>
+          <dd>
+            @if (clinic.address; as a) {
+              <address>
+                {{ a.street }}, {{ a.number }}@if (a.complement) {, {{ a.complement }}}<br />
+                {{ a.district }} — {{ a.city }} – {{ a.state }}<br />
+                CEP {{ a.postalCode }}
+              </address>
+            } @else {
+              <!-- TODO: endereço completo em site-content.ts -->
+              {{ clinic.city }} – {{ clinic.state }}
+            }
+          </dd>
+        </div>
+        @if (clinic.openingHours.length) {
+          <div>
+            <dt><app-icon name="clock" /> Horário</dt>
+            <dd>
+              @for (h of clinic.openingHours; track h.days) {
+                <span class="clinic__hour">{{ h.days }}: {{ h.hours }}</span>
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+
+      <div class="clinic__actions" appReveal>
+        @if (clinic.directionsUrl) {
+          <a class="btn btn--ghost" [href]="clinic.directionsUrl" target="_blank" rel="noopener" data-cta="como-chegar">
+            Como chegar <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        }
+        <app-whatsapp-button location="clinica" label="Falar com a equipe" variant="ghost" />
+      </div>
+    </header>
+
+    <div class="clinic__visual">
+      @if (photos.length) {
+        <div class="clinic__photos">
+          @for (p of photos; track p.image) {
+            <figure class="clinic__photo media" appImageMask>
+              <img [ngSrc]="p.image" fill sizes="(min-width: 1024px) 25vw, 50vw" [alt]="p.alt" />
+            </figure>
+          }
+        </div>
+      }
+
+      @if (mapUrl) {
+        <div class="clinic__map media">
+          @defer (on viewport) {
+            <iframe
+              [src]="mapUrl"
+              title="Mapa com a localização da Facial Clinic Salvador"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          } @placeholder {
+            <span class="clinic__map-ph">Carregando mapa…</span>
+          }
+        </div>
+      } @else if (!photos.length) {
+        <div class="clinic__placeholder" aria-hidden="true">
+          <svg viewBox="0 0 240 140" appDrawSvg>
+            <path class="eyelid-line" pathLength="1" d="M20 70 C 70 10, 170 10, 220 70" />
+            <path class="eyelid-line" pathLength="1" d="M20 70 C 70 130, 170 130, 220 70" />
+          </svg>
+          <img class="clinic__mark" src="/img/logo-gold.png" alt="" width="150" height="150" loading="lazy" />
+        </div>
+      }
+    </div>
+  </div>
+</section>

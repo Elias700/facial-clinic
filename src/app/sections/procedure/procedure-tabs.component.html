@@ -1,0 +1,51 @@
+<div class="tabs" [style.--count]="types().length" [style.--index]="active()">
+  <div class="tabs__art" aria-hidden="true">
+    <svg viewBox="0 0 240 140" class="eye-art" [attr.data-active]="activeId()">
+      <path class="eye-art__line eye-art__line--upper" pathLength="1" d="M44 60 C 84 22, 156 22, 196 60" />
+      <path class="eye-art__line eye-art__line--upper" pathLength="1" d="M30 78 C 75 40, 165 40, 210 78" />
+      <path class="eye-art__line eye-art__line--lower" pathLength="1" d="M30 78 C 75 108, 165 108, 210 78" />
+      <path class="eye-art__line eye-art__line--lower" pathLength="1" d="M52 100 C 92 126, 148 126, 188 100" />
+    </svg>
+  </div>
+
+  <div class="tabs__body">
+    <div class="tabs__list" role="tablist" aria-label="Tipos de blefaroplastia" (keydown)="onKey($event)">
+      @for (t of types(); track t.id; let i = $index) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          class="tabs__tab"
+          [id]="'tab-' + t.id"
+          [attr.aria-selected]="active() === i"
+          [attr.aria-controls]="'panel-' + t.id"
+          [attr.tabindex]="active() === i ? 0 : -1"
+          (click)="select(i)"
+        >
+          {{ t.tab }}
+        </button>
+      }
+      <span class="tabs__hilight" aria-hidden="true"></span>
+    </div>
+
+    @for (t of types(); track t.id; let i = $index) {
+      <div
+        class="tabs__panel"
+        role="tabpanel"
+        [id]="'panel-' + t.id"
+        [attr.aria-labelledby]="'tab-' + t.id"
+        tabindex="0"
+        [hidden]="active() !== i"
+        [class.is-active]="active() === i"
+      >
+        <h3 class="t-h3">{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+        <ul role="list" class="tabs__points">
+          @for (p of t.points; track p) {
+            <li>{{ p }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</div>

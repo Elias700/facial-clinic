@@ -1,0 +1,63 @@
+<div class="bar" (keydown)="trapFocus($event)">
+  <a class="brand" href="/#inicio" (click)="go($event, 'inicio')">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__word">
+      <span class="brand__name">Facial Clinic</span>{{ ' ' }}<span class="brand__city">Salvador</span><span class="sr-only"> — início</span>
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="Principal">
+    <ul role="list">
+      @for (item of nav; track item.id) {
+        <li>
+          <a class="nav__link text-roll" [href]="'/#' + item.id" [attr.aria-label]="item.label" (click)="go($event, item.id)">
+            <span class="text-roll__mask"><span class="text-roll__inner" [attr.data-label]="item.label">{{ item.label }}</span></span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="actions">
+    <app-whatsapp-button class="actions__cta" location="header" size="compact" />
+    <button
+      #menuButton
+      type="button"
+      class="burger"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-menu"
+      (click)="toggleMenu()"
+    >
+      <span class="sr-only">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span>
+      <span class="burger__lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div
+    #menuPanel
+    id="mobile-menu"
+    class="menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+    [class.is-open]="menuOpen()"
+    [attr.inert]="menuOpen() ? null : ''"
+  >
+    <div class="menu__inner">
+      <svg class="menu__lid" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path class="eyelid-line" d="M0 58 C 50 -8, 150 -8, 200 58" />
+      </svg>
+      <ul role="list" class="menu__list">
+        @for (item of nav; track item.id; let i = $index) {
+          <li [style.--i]="i">
+            <a class="menu__link" [href]="'/#' + item.id" (click)="go($event, item.id)">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+      <div class="menu__foot" [style.--i]="nav.length">
+        <p class="menu__slogan"><em>{{ site.slogan }}</em></p>
+        <app-whatsapp-button location="menu" size="large" />
+      </div>
+    </div>
+  </div>
+</div>

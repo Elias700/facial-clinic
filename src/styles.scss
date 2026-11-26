@@ -1,0 +1,430 @@
+@use 'styles/tokens';
+@use 'styles/reset';
+@use 'styles/typography';
+@use 'styles/mixins' as *;
+@use 'styles/eye-shapes' as eye;
+
+// ───────────────────────── Layout ─────────────────────────
+
+.container {
+  @include container;
+}
+
+.container--narrow {
+  @include container(var(--container-narrow));
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+// Âncoras: o foco vai para a seção sem mostrar contorno de foco de mouse
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-m);
+  margin-bottom: var(--space-xl);
+  max-width: 52rem;
+
+  &--center {
+    margin-inline: auto;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+.eyebrow {
+  @include label;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+
+  &::before {
+    content: '';
+    width: 2.25rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+}
+
+.sr-only {
+  @include visually-hidden;
+}
+
+.todo-note {
+  font-size: var(--fs-small);
+  color: var(--on-surface-soft);
+  font-style: italic;
+}
+
+// ───────────────────────── Ações ─────────────────────────
+
+.btn {
+  --btn-bg: var(--c-cocoa);
+  --btn-fg: var(--c-porcelain);
+  --btn-border: var(--c-cocoa);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: var(--tap);
+  padding: 0.95em 1.75em;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.2;
+  transition:
+    background-color var(--dur-s) var(--ease-out),
+    color var(--dur-s) var(--ease-out),
+    border-color var(--dur-s) var(--ease-out);
+
+  svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+  }
+
+  @include hover {
+    &:hover {
+      --btn-bg: var(--c-night);
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--on-surface);
+    --btn-border: currentColor;
+
+    @include hover {
+      &:hover {
+        --btn-bg: var(--on-surface);
+        --btn-fg: var(--surface);
+        --btn-border: var(--on-surface);
+      }
+    }
+  }
+
+  &--large {
+    padding: 1.1em 1.9em;
+
+    @include up($bp-md) {
+      font-size: var(--fs-body);
+      padding: 1.15em 2.25em;
+    }
+  }
+}
+
+[data-theme='dark'] .btn:not(.btn--ghost) {
+  --btn-bg: var(--c-gold);
+  --btn-fg: var(--c-night);
+  --btn-border: var(--c-gold);
+
+  @include hover {
+    &:hover {
+      --btn-bg: var(--c-porcelain);
+      --btn-border: var(--c-porcelain);
+    }
+  }
+}
+
+.link-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--tap);
+  text-decoration: none;
+  @include label;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.55rem;
+    height: 1px;
+    background: currentColor;
+    transform-origin: right center;
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+
+  @include hover {
+    &:hover::after {
+      transform: scaleX(0);
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: calc(var(--z-loader) + 1);
+  padding: 0.75rem 1.25rem;
+  background: var(--c-cocoa);
+  color: var(--c-porcelain);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+    @include focus-ring;
+  }
+}
+
+// Linha da pálpebra (decorativa)
+.eyelid-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+// Mídia com proporção reservada (sem CLS)
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-sand);
+
+  img,
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// ──────────────── Estados iniciais das animações ────────────────
+// Só valem com .js-anim (adicionada por script inline quando o JS roda e não há
+// prefers-reduced-motion). Sem JS, todo o conteúdo fica visível.
+
+.js-anim {
+  [data-anim='reveal'] {
+    opacity: 0;
+  }
+
+  [data-anim='split'] {
+    visibility: hidden;
+  }
+
+  [data-anim='mask'] {
+    clip-path: polygon(100% 0%, 100% 0%, 101% 100%, 125% 100%);
+  }
+
+  [data-anim='eye'] {
+    clip-path: eye.$eye-closed;
+  }
+
+  [data-anim='draw'] [pathLength='1'] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+}
+
+// ───────────────────── Hero: revelação em CSS ─────────────────────
+// Roda desde o primeiro paint (sem esperar o bundle), com a mesma geometria do
+// appEyeReveal. Com o loader ativo, espera o loader terminar.
+
+@keyframes eye-enter {
+  0% {
+    clip-path: eye.$eye-closed;
+    animation-timing-function: cubic-bezier(0.75, 0, 0.25, 1);
+  }
+  42% {
+    clip-path: eye.$eye-open;
+    animation-timing-function: cubic-bezier(0.6, 0, 0, 1);
+  }
+  99.9% {
+    clip-path: eye.$eye-full;
+  }
+  100% {
+    clip-path: none;
+  }
+}
+
+@keyframes eye-settle {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.js-anim {
+  --intro-delay: 0.15s;
+
+  &.show-loader {
+    --intro-delay: 1s;
+  }
+
+  [data-hero='media'] {
+    animation: eye-enter 1.5s both;
+    animation-delay: var(--intro-delay);
+
+    img {
+      animation: eye-settle 2.2s var(--ease-out) both;
+      animation-delay: var(--intro-delay);
+    }
+  }
+
+  [data-hero='lid'] path {
+    stroke-dasharray: 1;
+    animation: draw-line 0.7s var(--ease-write) both;
+    animation-delay: calc(var(--intro-delay) - 0.1s);
+  }
+
+  [data-hero='char'] {
+    animation: rise-in var(--dur-l) var(--ease-out) both;
+    animation-delay: calc(var(--intro-delay) + 0.55s + var(--i, 0) * 0.035s);
+  }
+
+  [data-hero='in'] {
+    animation: fade-up var(--dur-l) var(--ease-out) both;
+    animation-delay: calc(var(--intro-delay) + 0.9s + var(--i, 0) * 0.1s);
+  }
+}
+
+// ───────────────────────── Loader ─────────────────────────
+// Marcação estática em src/index.html. Só aparece na 1ª visita da sessão
+// (classe .show-loader posta pelo script inline). Duração total: 1,2s.
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes loader-eye {
+  0% {
+    clip-path: eye.$eye-closed;
+  }
+  100% {
+    clip-path: eye.$eye-open;
+  }
+}
+
+.loader {
+  display: none;
+}
+
+.show-loader .loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: grid;
+  place-items: center;
+  background: var(--c-night);
+  color: var(--c-gold);
+  pointer-events: none;
+  animation: loader-out 0.35s var(--ease-in) 0.85s both;
+
+  &__frame {
+    position: relative;
+    width: min(64vw, 22rem);
+    aspect-ratio: 2 / 1;
+    display: grid;
+    place-items: center;
+  }
+
+  &__lid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    path {
+      stroke-dasharray: 1;
+      animation: draw-line 0.45s var(--ease-write) both;
+    }
+  }
+
+  &__eye {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--c-night-soft);
+    animation: loader-eye 0.55s var(--ease-in-out) 0.3s both;
+  }
+
+  &__logo {
+    width: 30%;
+    height: auto;
+  }
+}
+
+@include reduced-motion {
+  .loader {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,96 @@
+// Design tokens — Facial Clinic Salvador
+// Paleta extraída do logo (dourado sobre preto), com base clara editorial.
+// Contrastes verificados (WCAG 2.2 AA) em docs/clone-analysis.md §8.
+
+:root {
+  // Cores
+  --c-porcelain: #f7f3ee;
+  --c-sand: #ede4d9;
+  --c-nude: #d8c2ae; // nunca para texto
+  --c-cocoa: #2b211c; // texto principal (14,2:1 sobre porcelana)
+  --c-cocoa-soft: #5c4b40; // texto secundário (7,5:1)
+  --c-night: #14110f; // seções escuras (eco do fundo do logo)
+  --c-night-soft: #241e1a;
+  --c-gold: #b38f55; // detalhe; texto só sobre fundo escuro (6,3:1)
+  --c-gold-text: #86683a; // rótulos dourados sobre fundo claro (4,7:1)
+  --c-line: rgb(43 33 28 / 0.16);
+  --c-line-light: rgb(247 243 238 / 0.2);
+  --c-focus: #86683a;
+  --c-whatsapp: #1f7a4d; // verde sóbrio (contraste 5,4:1 com branco)
+
+  // Superfícies por tema (trocadas por [data-theme])
+  --surface: var(--c-porcelain);
+  --on-surface: var(--c-cocoa);
+  --on-surface-soft: var(--c-cocoa-soft);
+  --accent: var(--c-gold-text);
+  --line: var(--c-line);
+
+  // Tipografia
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Jost', 'Futura', 'Avenir Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  // Escala fluida (320px → 1440px)
+  --fs-label: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-lead: clamp(1.125rem, 1.04rem + 0.45vw, 1.4375rem);
+  --fs-h4: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --fs-h3: clamp(1.625rem, 1.4rem + 1.1vw, 2.375rem);
+  --fs-h2: clamp(2.25rem, 1.7rem + 2.75vw, 4.25rem);
+  --fs-display: clamp(2.75rem, 1.6rem + 5.6vw, 7.5rem);
+  --fs-number: clamp(4rem, 2.6rem + 7vw, 10rem);
+
+  --lh-tight: 1.02;
+  --lh-heading: 1.1;
+  --lh-body: 1.65;
+  --tracking-label: 0.22em;
+
+  // Espaçamento fluido
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: clamp(1.25rem, 1.1rem + 0.75vw, 1.75rem);
+  --space-l: clamp(2rem, 1.6rem + 2vw, 3.5rem);
+  --space-xl: clamp(3rem, 2.2rem + 4vw, 6rem);
+  --space-2xl: clamp(4.5rem, 3rem + 7.5vw, 10rem);
+  --section-pad: var(--space-2xl);
+
+  --gutter: clamp(1rem, 0.6rem + 2vw, 3rem);
+  --container: 82rem;
+  --container-narrow: 46rem;
+  --header-h: 4.5rem;
+
+  // Movimento (constantes extraídas do clone; ver docs/clone-analysis.md §1)
+  --dur-s: 0.4s;
+  --dur-m: 0.8s;
+  --dur-l: 1.2s;
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.75, 0, 0.25, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-dive: cubic-bezier(0.6, 0, 0, 1);
+  --ease-write: cubic-bezier(0.333, 0, 0.667, 1);
+
+  // Outros
+  --radius-s: 2px;
+  --radius-pill: 999px;
+  --tap: 44px;
+  --shadow-soft: 0 24px 48px -24px rgb(20 17 15 / 0.25);
+  --z-header: 50;
+  --z-fab: 40;
+  --z-menu: 60;
+  --z-loader: 100;
+}
+
+[data-theme='dark'] {
+  --surface: var(--c-night);
+  --on-surface: var(--c-porcelain);
+  --on-surface-soft: rgb(247 243 238 / 0.78);
+  --accent: var(--c-gold);
+  --line: var(--c-line-light);
+  --c-focus: var(--c-gold);
+}
+
+[data-theme='sand'] {
+  --surface: var(--c-sand);
+}

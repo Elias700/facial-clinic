@@ -1,0 +1,124 @@
+@use 'styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.faq__grid {
+  display: grid;
+  gap: var(--space-xl);
+
+  @include up($bp-lg) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+
+.faq__head {
+  display: grid;
+  gap: var(--space-m);
+  justify-items: start;
+
+  @include up($bp-lg) {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-l));
+  }
+}
+
+.faq__list {
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__q {
+  font-size: var(--fs-h4);
+  font-weight: 400;
+}
+
+.faq__btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-m);
+  width: 100%;
+  min-height: var(--tap);
+  padding-block: var(--space-m);
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: inherit;
+  line-height: 1.25;
+
+  &:focus-visible {
+    @include focus-ring;
+    outline-offset: -2px;
+  }
+
+  @include hover {
+    &:hover .faq__icon {
+      color: var(--c-gold-text);
+    }
+  }
+}
+
+.faq__icon {
+  flex: none;
+  font-size: 1.25rem;
+  transition:
+    transform var(--dur-m) var(--ease-in-out),
+    color var(--dur-s) var(--ease-out);
+}
+
+.is-open .faq__icon {
+  transform: rotate(45deg);
+}
+
+// Altura animada com grid-template-rows (0fr → 1fr). Fechado só com JS ativo.
+.faq__panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--dur-l) var(--ease-out);
+
+  .is-interactive & {
+    grid-template-rows: 0fr;
+  }
+
+  .is-interactive .is-open & {
+    grid-template-rows: 1fr;
+  }
+}
+
+.faq__inner {
+  overflow: hidden;
+
+  p {
+    padding-bottom: var(--space-m);
+    padding-right: var(--space-l);
+    color: var(--on-surface-soft);
+    max-width: 62ch;
+  }
+
+  .is-interactive & p {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity var(--dur-m) var(--ease-out),
+      transform var(--dur-m) var(--ease-out);
+  }
+
+  .is-open & p {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
+  }
+}
+
+@include reduced-motion {
+  .faq__panel,
+  .faq__inner p,
+  .faq__icon {
+    transition: none !important;
+  }
+}

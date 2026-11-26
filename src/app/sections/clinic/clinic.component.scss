@@ -1,0 +1,112 @@
+@use 'styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.clinic__grid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+
+  @include up($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.clinic__head {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.clinic__info {
+  display: grid;
+  gap: var(--space-m);
+  margin-top: var(--space-s);
+
+  dt {
+    @include label;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--c-gold-text);
+    margin-bottom: 0.35rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  address {
+    font-style: normal;
+  }
+}
+
+.clinic__hour {
+  display: block;
+}
+
+.clinic__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.clinic__photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-s);
+}
+
+.clinic__photo {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+
+  &:nth-child(3n + 1) {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.clinic__map {
+  aspect-ratio: 4 / 3;
+  margin-top: var(--space-s);
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.clinic__map-ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--on-surface-soft);
+}
+
+.clinic__placeholder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 12 / 7;
+  background: var(--c-night);
+  color: var(--c-gold);
+
+  svg {
+    position: absolute;
+    inset: 12% 8%;
+    width: 84%;
+    height: 76%;
+    overflow: visible;
+  }
+}
+
+.clinic__mark {
+  width: clamp(5rem, 22%, 8rem);
+  height: auto;
+}

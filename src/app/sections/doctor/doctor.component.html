@@ -1,0 +1,68 @@
+<section id="medica" class="section doctor" data-theme="dark" appBgShift aria-labelledby="doctor-title" #area>
+  <div class="container doctor__grid">
+    <figure class="doctor__portrait">
+      <div
+        class="doctor__frame media"
+        appEyeReveal="scrub"
+        [eyeTrigger]="area"
+        eyeStart="top 85%"
+        eyeEnd="top 15%"
+      >
+        <div class="doctor__parallax" appParallax [parallaxAmount]="5">
+          <!-- TODO: substituir pelo retrato original em alta resolução (atual: 480×853). -->
+          <img
+            ngSrc="dra-thassia"
+            fill
+            sizes="(min-width: 1024px) 40vw, 90vw"
+            alt="Retrato da Drª. Thássia Feitosa, de blazer claro, em ambiente de luz suave"
+          />
+        </div>
+      </div>
+      <figcaption class="doctor__caption">{{ identification }}</figcaption>
+    </figure>
+
+    <div class="doctor__body">
+      <p class="eyebrow" appReveal>{{ content.label }}</p>
+      <h2 id="doctor-title" class="t-h2" appSplitText>{{ doctor.name }}</h2>
+      <p class="doctor__ids" appReveal>
+        {{ doctor.profession }} <span aria-hidden="true">·</span> {{ doctor.crm }}
+        <span aria-hidden="true">·</span>
+        @if (doctor.specialty) {
+          {{ doctor.specialty }}
+        }
+        {{ doctor.rqe }}
+      </p>
+      <p class="t-lead" appReveal>{{ content.intro }}</p>
+
+      @if (doctor.education.length) {
+        <div class="doctor__edu" appReveal>
+          <h3 class="t-label">Formação</h3>
+          <ul role="list">
+            @for (e of doctor.education; track e) {
+              <li>{{ e }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div class="doctor__philosophy">
+        <h3 class="t-h4" appReveal><em>{{ content.philosophyTitle }}</em></h3>
+        <ol role="list" appReveal revealChildren="li">
+          @for (p of content.philosophy; track p.title; let i = $index) {
+            <li data-anim="reveal">
+              <span class="doctor__n" aria-hidden="true">{{ i + 1 }}</span>
+              <div>
+                <p class="doctor__p-title">{{ p.title }}</p>
+                <p class="doctor__p-text">{{ p.text }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div appReveal>
+        <app-whatsapp-button location="medica" label="Agendar avaliação com a Drª. Thássia" />
+      </div>
+    </div>
+  </div>
+</section>

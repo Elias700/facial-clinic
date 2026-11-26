@@ -1,0 +1,92 @@
+<article class="privacy" appBgShift aria-labelledby="privacy-title">
+  <div class="container--narrow">
+    <p class="eyebrow">LGPD</p>
+    <h1 id="privacy-title" class="t-h2">Política de privacidade</h1>
+    <p class="privacy__draft">
+      <!-- TODO: revisão jurídica antes da publicação -->
+      Texto-base em revisão.
+      @if (privacy.updatedAt) {
+        Última atualização: {{ privacy.updatedAt }}.
+      }
+    </p>
+
+    <h2>1. Quem somos</h2>
+    <p>
+      Este site pertence à {{ clinic.name }}, com sede em {{ clinic.city }} – {{ clinic.state }}, sob responsabilidade
+      técnica da {{ doctor.name }} ({{ doctor.crm }}, {{ doctor.rqe }}). A {{ clinic.name }} é a controladora dos dados
+      pessoais tratados por meio deste site.
+    </p>
+
+    <h2>2. Quais dados coletamos</h2>
+    <p>Coletamos apenas o mínimo necessário para retornar o seu contato:</p>
+    <ul>
+      <li><strong>Formulário de contato:</strong> nome, telefone e melhor horário para contato.</li>
+      <li>
+        <strong>WhatsApp:</strong> ao tocar em um botão de WhatsApp, a conversa acontece no aplicativo do WhatsApp
+        (Meta), que tem a própria política de privacidade.
+      </li>
+    </ul>
+    <p>
+      <strong>Não pedimos dados de saúde, fotos do rosto nem histórico clínico pelo site.</strong> Essas informações
+      são dados pessoais sensíveis e são tratadas somente na consulta, com o sigilo médico.
+    </p>
+
+    <h2>3. Para que usamos os dados</h2>
+    <p>
+      Para responder ao seu contato e agendar a consulta de avaliação. Não vendemos nem compartilhamos seus dados para
+      fins de publicidade.
+    </p>
+
+    <h2>4. Base legal</h2>
+    <p>
+      O tratamento dos dados do formulário é feito com base no seu consentimento (art. 7º, I, da Lei nº 13.709/2018 —
+      LGPD), que pode ser revogado a qualquer momento.
+    </p>
+
+    <h2>5. Compartilhamento</h2>
+    <p>
+      Os dados podem ser processados por prestadores de serviço necessários ao funcionamento do site e do atendimento
+      (por exemplo, hospedagem e ferramenta de recebimento do formulário), sempre com obrigações de confidencialidade.
+      <!-- TODO: listar os operadores reais (hospedagem, envio de formulário) -->
+    </p>
+
+    <h2>6. Por quanto tempo guardamos</h2>
+    <p>
+      Pelo tempo necessário para atender ao seu contato ou enquanto houver base legal para isso. Depois, os dados são
+      excluídos ou anonimizados.
+      <!-- TODO: definir prazo de retenção -->
+    </p>
+
+    <h2>7. Cookies</h2>
+    <p>
+      Este site não usa cookies de rastreamento ou de publicidade. Se ferramentas de medição forem adicionadas no
+      futuro, esta política será atualizada e o seu consentimento será solicitado quando necessário.
+    </p>
+
+    <h2>8. Imagens de pacientes</h2>
+    <p>
+      Imagens de pacientes só são publicadas com finalidade educativa e com autorização expressa e por escrito de cada
+      paciente, conforme as normas do Conselho Federal de Medicina.
+    </p>
+
+    <h2>9. Seus direitos</h2>
+    <p>
+      Você pode, a qualquer momento, pedir a confirmação do tratamento, o acesso, a correção, a anonimização, a
+      portabilidade ou a exclusão dos seus dados, além de revogar o consentimento (art. 18 da LGPD).
+    </p>
+
+    <h2>10. Contato</h2>
+    <p>
+      @if (privacy.contactEmail) {
+        Para exercer seus direitos ou tirar dúvidas sobre privacidade, escreva para
+        <a [href]="'mailto:' + privacy.contactEmail">{{ privacy.contactEmail }}</a>.
+      } @else {
+        <!-- TODO: e-mail do encarregado de dados -->
+        Para exercer seus direitos ou tirar dúvidas sobre privacidade, fale com a nossa equipe pelos canais de contato
+        deste site.
+      }
+    </p>
+
+    <p class="privacy__back"><a routerLink="/" class="link-line">Voltar para o início</a></p>
+  </div>
+</article>

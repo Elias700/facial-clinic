@@ -1,0 +1,153 @@
+@use 'styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.recovery {
+  background: var(--c-sand);
+  color: var(--on-surface);
+}
+
+// ── Layout padrão (mobile, sem JS, movimento reduzido): vertical ──
+.recovery__area {
+  padding-block: var(--section-pad);
+}
+
+.recovery__track {
+  @include container;
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.recovery__intro {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 40rem;
+}
+
+.recovery__variance {
+  font-size: var(--fs-lead);
+  color: var(--c-gold-text);
+}
+
+.recovery__phases {
+  display: grid;
+  gap: var(--space-l);
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.phase {
+  position: relative;
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  padding-top: var(--space-m);
+}
+
+.phase__rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.phase__dot {
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-gold);
+}
+
+.phase__icon {
+  font-size: 3rem;
+  color: var(--c-gold-text);
+  margin-block: var(--space-xs);
+}
+
+.phase__step {
+  @include label;
+  color: var(--c-gold-text);
+}
+
+.phase__title {
+  font-size: var(--fs-h3);
+}
+
+.phase__text {
+  color: var(--on-surface-soft);
+  max-width: 40ch;
+}
+
+.recovery__risks {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: start;
+  padding: var(--space-l);
+  background: var(--c-night);
+  color: var(--c-porcelain);
+
+  p {
+    color: rgb(247 243 238 / 0.85);
+    max-width: 60ch;
+  }
+}
+
+// ── Desktop com animação ativa: scroll horizontal ──
+@media (min-width: $bp-md) and (prefers-reduced-motion: no-preference) {
+  :host-context(.anim-booted) {
+    .recovery__area {
+      padding-block: 0;
+    }
+
+    .recovery__sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .recovery__track {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-xl);
+      width: max-content;
+      max-width: none;
+      margin: 0;
+      padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2)) var(--space-2xl);
+      padding-top: var(--header-h);
+      will-change: transform;
+    }
+
+    .recovery__intro {
+      width: min(34rem, 42vw);
+      align-self: center;
+    }
+
+    .recovery__phases {
+      display: flex;
+      gap: 0;
+    }
+
+    .phase {
+      width: clamp(18rem, 26vw, 24rem);
+      padding-right: var(--space-l);
+      padding-top: var(--space-l);
+    }
+
+    .recovery__risks {
+      width: clamp(22rem, 32vw, 30rem);
+      align-self: center;
+    }
+  }
+}

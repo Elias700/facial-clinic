@@ -1,0 +1,145 @@
+<section id="contato" class="contact" data-theme="dark" appBgShift data-fab-hide aria-labelledby="contact-title" #area>
+  <div class="contact__band">
+    <div
+      class="contact__media media"
+      appEyeReveal="close"
+      [eyeTrigger]="area"
+      eyeStart="top 10%"
+      eyeEnd="top -35%"
+    >
+      <img ngSrc="olhar" fill sizes="100vw" alt="" />
+    </div>
+    <div class="contact__band-text container">
+      <p class="contact__slogan t-display" appSplitText>
+        A transformação começa no <em>olhar</em>
+      </p>
+    </div>
+  </div>
+
+  <div class="container contact__grid">
+    <div class="contact__main">
+      <p class="eyebrow" appReveal>{{ content.label }}</p>
+      <h2 id="contact-title" class="t-h2" appSplitText>{{ content.title }}</h2>
+      <p class="t-lead contact__text" appReveal>{{ content.text }}</p>
+      <div appReveal>
+        <app-whatsapp-button location="contato" size="large" />
+      </div>
+
+      <ul class="contact__info" role="list" appReveal>
+        <li>
+          <app-icon name="pin" />
+          @if (clinic.address; as a) {
+            <span>{{ a.street }}, {{ a.number }} — {{ a.district }}, {{ a.city }} – {{ a.state }}</span>
+          } @else {
+            <span>{{ clinic.city }} – {{ clinic.state }}</span>
+          }
+        </li>
+        @if (clinic.instagram; as ig) {
+          <li>
+            <app-icon name="instagram" />
+            <a [href]="ig.url" target="_blank" rel="noopener" data-cta="instagram-contato">
+              {{ ig.handle }}<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="contact__form-wrap" appReveal [revealDelay]="0.2">
+      <h3 class="t-h4">Prefere que a gente chame você?</h3>
+      <p class="t-small contact__form-intro">
+        Deixe seu nome e telefone. Não envie informações de saúde por aqui: elas são tratadas apenas na consulta.
+      </p>
+
+      <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="cf-name">Nome</label>
+          <input
+            id="cf-name"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            [attr.aria-invalid]="invalid('name')"
+            [attr.aria-describedby]="invalid('name') ? 'cf-name-err' : null"
+          />
+          @if (invalid('name')) {
+            <p class="field__error" id="cf-name-err">Informe seu nome.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="cf-phone">Telefone / WhatsApp</label>
+          <input
+            id="cf-phone"
+            type="tel"
+            formControlName="phone"
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="(71) 99999-9999"
+            [attr.aria-invalid]="invalid('phone')"
+            [attr.aria-describedby]="invalid('phone') ? 'cf-phone-err' : null"
+          />
+          @if (invalid('phone')) {
+            <p class="field__error" id="cf-phone-err">Informe um telefone com DDD.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="cf-time">Melhor horário para contato</label>
+          <select
+            id="cf-time"
+            formControlName="bestTime"
+            [attr.aria-invalid]="invalid('bestTime')"
+            [attr.aria-describedby]="invalid('bestTime') ? 'cf-time-err' : null"
+          >
+            <option value="" disabled>Selecione</option>
+            @for (t of bestTimes; track t) {
+              <option [value]="t">{{ t }}</option>
+            }
+          </select>
+          @if (invalid('bestTime')) {
+            <p class="field__error" id="cf-time-err">Escolha um horário.</p>
+          }
+        </div>
+
+        <div class="field field--check">
+          <input
+            id="cf-consent"
+            type="checkbox"
+            formControlName="consent"
+            [attr.aria-invalid]="invalid('consent')"
+            [attr.aria-describedby]="invalid('consent') ? 'cf-consent-err' : null"
+          />
+          <label for="cf-consent">
+            Autorizo o uso destes dados apenas para a Facial Clinic Salvador entrar em contato comigo, conforme a
+            <a routerLink="/privacidade">Política de privacidade</a>.
+          </label>
+          @if (invalid('consent')) {
+            <p class="field__error" id="cf-consent-err">É preciso autorizar o contato para enviar.</p>
+          }
+        </div>
+
+        <button class="btn" type="submit" [disabled]="state() === 'sending'" data-cta="form-contato">
+          {{ state() === 'sending' ? 'Enviando…' : 'Solicitar contato' }}
+        </button>
+
+        <div class="form-status" aria-live="polite">
+          @switch (state()) {
+            @case ('sent') {
+              <p>Recebemos seus dados. A nossa equipe entrará em contato no horário escolhido.</p>
+            }
+            @case ('whatsapp') {
+              <p>
+                Para concluir, envie a mensagem no WhatsApp.
+                <a [href]="whatsappUrl()" target="_blank" rel="noopener">Abrir o WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+              </p>
+            }
+            @case ('error') {
+              <p>Não foi possível enviar agora. Tente pelo WhatsApp, por favor.</p>
+            }
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
