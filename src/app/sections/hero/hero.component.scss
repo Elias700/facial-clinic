@@ -25,6 +25,16 @@
     object-position: 50% 30%;
   }
 
+  // Mobile: a foto é paisagem (~4:3). A altura acompanha a largura (e não a
+  // tela), para o "cover" não cortar os olhos nas laterais em telas altas; a
+  // borda inferior se dissolve no fundo em vez de terminar numa emenda.
+  @include down($bp-md) {
+    bottom: auto;
+    height: min(72%, 118vw);
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent);
+    mask-image: linear-gradient(180deg, #000 58%, transparent);
+  }
+
   @include up($bp-md) {
     inset: 0;
   }
@@ -75,15 +85,58 @@
   gap: var(--space-m);
   padding-top: calc(var(--header-h) + var(--space-l));
   padding-bottom: calc(var(--space-l) + env(safe-area-inset-bottom));
+
+  // Mobile: o degradê escuro acompanha o início do texto (e não uma % da tela),
+  // então o texto fica legível em qualquer altura e os olhos ficam livres acima.
+  @include down($bp-md) {
+    gap: var(--space-s);
+    // Os olhos ficam a ~45vw do topo (38% de uma mídia com 118vw). Em telas
+    // baixas o texto não sobe além disso: a seção cresce em vez de cobrir o olhar.
+    padding-top: max(calc(var(--header-h) + var(--space-l)), calc(48vw + 5.5rem));
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: max(calc(var(--header-h) + var(--space-l) - 5.5rem), 48vw) 0 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgb(20 17 15 / 0) 0,
+        rgb(20 17 15 / 0.84) 5.5rem,
+        rgb(20 17 15 / 0.95) 12rem,
+        rgb(20 17 15 / 1) 18rem
+      );
+      pointer-events: none;
+    }
+  }
 }
 
 .hero__eyebrow {
   color: var(--c-gold);
+
+  @include down($bp-md) {
+    letter-spacing: 0.16em;
+    gap: 0.75em;
+
+    &::before {
+      width: 1.5rem;
+    }
+  }
 }
 
 .hero__slogan {
   max-width: 11ch;
   color: var(--c-porcelain);
+
+  // Mobile: duas linhas equilibradas ("A transformação / começa no olhar"),
+  // com o tamanho preso à largura para "transformação" nunca empurrar o "A".
+  @include down($bp-md) {
+    max-width: none;
+    font-size: clamp(2.375rem, 11.2vw, 3.75rem);
+    line-height: 1.04;
+    text-wrap: balance;
+    margin-bottom: var(--space-2xs);
+  }
 
   @include up($bp-md) {
     max-width: 16ch;
@@ -113,6 +166,10 @@
   display: grid;
   gap: var(--space-l);
 
+  @include down($bp-md) {
+    gap: var(--space-m);
+  }
+
   @include up($bp-lg) {
     grid-template-columns: minmax(0, 34rem) auto;
     justify-content: space-between;
@@ -130,10 +187,21 @@
   font-weight: 400;
   line-height: 1.2;
   color: var(--c-porcelain);
+
+  @include down($bp-md) {
+    font-size: clamp(1.25rem, 1.05rem + 1vw, 1.5rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
 }
 
 .hero__title-sep {
   color: var(--c-gold);
+
+  // No mobile o nome da clínica vai para a 2ª linha, como assinatura.
+  @include down($bp-md) {
+    margin-right: 0.25em;
+  }
 }
 
 .hero__title-clinic {
@@ -143,6 +211,13 @@
 .hero__subtitle {
   color: rgb(247 243 238 / 0.86);
   max-width: 34rem;
+
+  @include down($bp-md) {
+    max-width: 40ch;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
 }
 
 .hero__actions {
@@ -165,4 +240,9 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgb(247 243 238 / 0.75);
+
+  @include down($bp-md) {
+    letter-spacing: 0.06em;
+    text-wrap: balance;
+  }
 }

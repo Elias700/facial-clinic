@@ -57,6 +57,10 @@ $nav-bp: 1100px;
   align-items: center;
   gap: 0.7rem;
   min-height: var(--tap);
+
+  @include down($bp-md) {
+    gap: 0.55rem;
+  }
   text-decoration: none;
   color: inherit;
 
@@ -72,6 +76,11 @@ $nav-bp: 1100px;
   -webkit-mask: url('/img/mark-gold.png') center / contain no-repeat;
   mask: url('/img/mark-gold.png') center / contain no-repeat;
   transition: background-color var(--dur-s) var(--ease-out);
+
+  @include down($bp-md) {
+    width: 1.4rem;
+    height: 1.95rem;
+  }
 }
 
 .brand__word {
@@ -84,6 +93,10 @@ $nav-bp: 1100px;
   font-size: 1.375rem;
   font-weight: 500;
   letter-spacing: 0.02em;
+
+  @include down($bp-md) {
+    font-size: 1.1875rem;
+  }
 }
 
 .brand__city {
@@ -92,6 +105,12 @@ $nav-bp: 1100px;
   text-transform: uppercase;
   margin-top: 0.3rem;
   color: var(--accent);
+
+  @include down($bp-md) {
+    font-size: 0.5625rem;
+    letter-spacing: 0.38em;
+    margin-top: 0.25rem;
+  }
 }
 
 // ── Navegação desktop ──

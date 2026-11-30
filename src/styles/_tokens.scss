@@ -82,6 +82,13 @@
   --z-loader: 100;
 }
 
+// Mobile: barra um pouco mais baixa (o burger segue com 44px de toque).
+@media (max-width: 767.98px) {
+  :root {
+    --header-h: 4rem;
+  }
+}
+
 [data-theme='dark'] {
   --surface: var(--c-night);
   --on-surface: var(--c-porcelain);
